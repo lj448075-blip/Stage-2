@@ -3,7 +3,7 @@
 #  文契风控 - 本地打包 + 上传到服务器
 #  在本地 Windows (PowerShell) 或 WSL/Git Bash 中运行
 #  使用方法：bash deploy/upload.sh <服务器公网IP> [SSH端口] [用户名]
-#  示例：    bash deploy/upload.sh 47.98.123.45 22 root
+#  示例：    bash deploy/upload.sh YOUR_SERVER_IP 22 root
 # =============================================================================
 
 set -e
