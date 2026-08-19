@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+.env
+uploads/
+tests/
+.git/
+.vscode/
+*.md
+diag_*.py
+diagnose_*.py
+verify_*.py
+gen_test_html.py

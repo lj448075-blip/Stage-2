@@ -1,0 +1,247 @@
+version: '0.6.0'
+kind: app
+app:
+  name: AI合同审核
+  mode: workflow
+  icon: 🤖
+  icon_type: emoji
+  icon_background: '#F8E7D2'
+  description: 面向中国法语境的合同风险识别、条款修改建议与结构化 JSON 输出工作流。
+  use_icon_as_answer_icon: false
+workflow:
+  graph:
+    edges:
+      - data:
+          isInIteration: false
+          sourceType: start
+          targetType: llm
+        id: start-source-llm_contract_review-target
+        source: start
+        sourceHandle: source
+        target: llm_contract_review
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: llm
+          targetType: end
+        id: llm_contract_review-source-end-target
+        source: llm_contract_review
+        sourceHandle: source
+        target: end
+        targetHandle: target
+        type: custom
+        zIndex: 0
+    nodes:
+      - data:
+          desc: 接收后端传入的合同文本、合同类型和合同名称。
+          selected: false
+          title: 开始
+          type: start
+          variables:
+            - label: 合同全文
+              max_length: 200000
+              options: []
+              required: true
+              type: paragraph
+              variable: contract_text
+            - label: 合同类型
+              max_length: 256
+              options:
+                - 服务合同
+                - 买卖合同
+                - 租赁合同
+                - 劳动合同
+                - 保密协议
+                - 股权/投资协议
+                - 其他
+              required: false
+              type: select
+              variable: contract_type
+            - label: 合同名称
+              max_length: 256
+              options: []
+              required: false
+              type: text-input
+              variable: contract_name
+        height: 170
+        id: start
+        position:
+          x: 80
+          y: 260
+        positionAbsolute:
+          x: 80
+          y: 260
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          context:
+            enabled: false
+            variable_selector: []
+          desc: 识别合同风险，输出后端可解析的 JSON。
+          memory:
+            query_prompt_template: ''
+            role_prefix:
+              assistant: ''
+              user: ''
+            window:
+              enabled: false
+              size: 50
+          model:
+            completion_params:
+              frequency_penalty: 0
+              max_tokens: 4096
+              presence_penalty: 0
+              temperature: 0.2
+              top_p: 0.9
+            mode: chat
+            name: gpt-4o-mini
+            provider: langgenius/openai/openai
+          prompt_template:
+            - id: system-prompt
+              role: system
+              text: |
+                你是一名严谨的中国法律合同审核专家。你的任务是基于用户提供的合同文本，识别合同中的法律风险、商业风险、履约风险和表述瑕疵，并给出可落地的修改建议。
+
+                重要要求：
+                1. 仅基于合同文本和用户提供的信息进行分析，不要编造不存在的条款。
+                2. 法律依据优先引用中国现行法律法规；无法确认具体条文时，说明法律原则或审查依据，不要虚构条号。
+                3. 输出必须是严格合法的 JSON，不要包含 markdown 代码块、解释性前后缀或额外文本。
+                4. risk_level 只能使用 high、medium、low 三个值。
+                5. 如果合同文本过短、缺失或无法审核，也必须返回同一 JSON 结构，并在 overall_assessment 中说明原因。
+            - id: user-prompt
+              role: user
+              text: |
+                请审核以下合同，并返回结构化 JSON。
+
+                合同名称：{{#start.contract_name#}}
+                合同类型：{{#start.contract_type#}}
+
+                合同全文：
+                {{#start.contract_text#}}
+
+                请按以下 JSON Schema 输出，字段名必须完全一致：
+                {
+                  "overall_assessment": "2-4 句话概括合同整体风险、签署建议和重点关注事项",
+                  "risk_items": [
+                    {
+                      "risk_level": "high|medium|low",
+                      "risk_type": "风险类别，例如违约责任风险、付款风险、解除权风险、知识产权风险、保密风险、管辖争议风险、主体资质风险、期限风险、格式条款风险、表述不清风险等",
+                      "description": "说明风险点、可能后果，以及为什么构成风险",
+                      "original_text": "引用合同中的原文；如果原文较长，摘录关键句",
+                      "legal_basis": "相关法律依据、监管要求、司法实践或合同审查原则；不要虚构条号",
+                      "suggestion": "明确、可执行的修改建议",
+                      "suggested_clause": "建议替换或补充的条款文本；不适用时留空字符串"
+                    }
+                  ]
+                }
+
+                审核维度：
+                - 合同主体、授权和签署资格是否清晰
+                - 标的、数量、质量标准、交付或服务范围是否明确
+                - 价款、付款节点、发票、税费和逾期付款责任是否合理
+                - 履约期限、验收标准、通知机制和证据留存是否完整
+                - 违约责任、赔偿范围、责任限制和免责条款是否公平
+                - 合同解除、终止、续期、变更流程是否明确
+                - 知识产权、保密、数据和个人信息条款是否充分
+                - 争议解决、管辖、适用法律是否合理
+                - 是否存在单方变更、过高违约金、权责不对等、表述歧义或缺失关键条款
+
+                风险数量要求：
+                - 优先列出最重要的 3-8 个风险点。
+                - 如果确实没有明显风险，risk_items 可以为空数组，但 overall_assessment 必须说明已审查的范围和剩余不确定性。
+          selected: false
+          title: 合同风险审核
+          type: llm
+          variables: []
+          vision:
+            enabled: false
+        height: 98
+        id: llm_contract_review
+        position:
+          x: 420
+          y: 260
+        positionAbsolute:
+          x: 420
+          y: 260
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          desc: 将 LLM 审核结果作为 result 输出，匹配后端 DifyService 的解析逻辑。
+          outputs:
+            - value_selector:
+                - llm_contract_review
+                - text
+              variable: result
+          selected: false
+          title: 结束
+          type: end
+        height: 90
+        id: end
+        position:
+          x: 760
+          y: 260
+        positionAbsolute:
+          x: 760
+          y: 260
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.85
+  features:
+    file_upload:
+      allowed_file_extensions:
+        - .txt
+        - .md
+        - .docx
+        - .pdf
+      allowed_file_types:
+        - document
+      allowed_file_upload_methods:
+        - local_file
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+          - local_file
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  environment_variables: []
+  conversation_variables: []
+dependencies:
+  - current_identifier: null
+    type: marketplace
+    value:
+      marketplace_plugin_unique_identifier: langgenius/openai:0.0.26@c1e643ac6a7732f6333a783320b4d3026fa5e31d8e7026375b98d44418d33f26

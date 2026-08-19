@@ -1,0 +1,19 @@
+# 生产环境配置覆盖
+# 使用方法：docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  # 生产环境不暴露数据库端口
+  postgres:
+    ports: []
+
+  # 生产环境不暴露 Redis 端口
+  redis:
+    ports: []
+
+  # 生产环境不暴露后端端口（统一通过 Nginx 访问）
+  backend:
+    ports: []
+
+  nginx:
+    ports:
+      - "80:80"

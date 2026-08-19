@@ -1,0 +1,200 @@
+/* ============================================================
+ * 规范合同文本样式
+ * 所有展示合同原文的地方统一使用本样式
+ * 使用方式：给容器加上 .contract-text 类名
+ * ============================================================ */
+
+.contract-text {
+  color: #1a1a2e;
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', '宋体', serif;
+  font-size: 15px;
+  line-height: 2;
+  letter-spacing: 0.3px;
+  background: #fffdf8;
+  background-image: linear-gradient(to bottom, #fffdf8, #fdfaf0);
+  box-shadow: inset 0 0 40px rgba(200, 169, 110, 0.05);
+}
+
+/* 合同标题 */
+.contract-text .contract-title,
+.contract-text h1 {
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 28px;
+  color: #1a1a2e;
+  letter-spacing: 6px;
+  line-height: 1.4;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #C8A96E;
+  font-family: 'Noto Serif SC', 'SimSun', serif;
+}
+
+/* 章节标题（第一条、第二章等） */
+.contract-text .contract-section,
+.contract-text h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 28px 0 14px;
+  color: #1a1a2e;
+  line-height: 1.6;
+  padding: 6px 0 6px 12px;
+  border-left: 4px solid #C8A96E;
+  background: linear-gradient(to right, rgba(200, 169, 110, 0.08), transparent);
+  font-family: 'Noto Serif SC', 'SimSun', serif;
+}
+
+/* 子条款（1.1、2.3 等） */
+.contract-text .contract-clause,
+.contract-text h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+  color: #2a2a4e;
+  line-height: 1.7;
+  font-family: 'Noto Serif SC', 'SimSun', serif;
+}
+
+.contract-text h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+  color: #2a2a4e;
+  line-height: 1.7;
+}
+
+/* 普通段落 */
+.contract-text .contract-paragraph,
+.contract-text p {
+  margin: 0 0 10px;
+  text-indent: 2em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  color: #2a2a3e;
+}
+
+/* 当事人信息区 */
+.contract-text .contract-party-section {
+  margin: 16px 0 24px;
+  padding: 16px 20px;
+  background: rgba(200, 169, 110, 0.06);
+  border: 1px solid rgba(200, 169, 110, 0.15);
+  border-radius: 6px;
+}
+
+.contract-text .contract-party-section p {
+  margin: 4px 0;
+  text-indent: 0;
+  line-height: 2;
+  color: #2a2a3e;
+}
+
+/* 结尾签署 */
+.contract-text .contract-ending {
+  margin: 24px 0 8px;
+  text-indent: 0;
+  font-weight: 500;
+  color: #1a1a2e;
+}
+
+/* 加粗文本 */
+.contract-text strong,
+.contract-text b {
+  color: #1a1a2e;
+  font-weight: 600;
+}
+
+/* 列表 */
+.contract-text ul,
+.contract-text ol {
+  padding-left: 28px;
+  margin: 0 0 10px;
+}
+
+.contract-text li {
+  margin: 6px 0;
+  line-height: 2;
+  color: #2a2a3e;
+}
+
+/* 分隔线 */
+.contract-text hr {
+  border: none;
+  border-top: 1px solid rgba(200, 169, 110, 0.3);
+  margin: 24px 0;
+}
+
+/* 引用块 */
+.contract-text blockquote {
+  margin: 14px 0;
+  padding: 12px 18px;
+  background: rgba(200, 169, 110, 0.08);
+  border-left: 4px solid #C8A96E;
+  color: #3a3a5e;
+  line-height: 2;
+  border-radius: 0 6px 6px 0;
+}
+
+/* 表格 */
+.contract-text table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+}
+
+.contract-text th,
+.contract-text td {
+  border: 1px solid rgba(200, 169, 110, 0.3);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.contract-text th {
+  background: rgba(200, 169, 110, 0.1);
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+/* 链接 */
+.contract-text a {
+  color: #C8A96E;
+  text-decoration: underline;
+}
+
+.contract-text a:hover {
+  color: #B8956A;
+}
+
+/* 修改高亮（左右对比用） */
+.contract-text .revise-highlight-original {
+  background: rgba(239, 68, 68, 0.18);
+  text-decoration: line-through;
+  text-decoration-color: rgba(239, 68, 68, 0.7);
+  border-radius: 3px;
+  padding: 1px 4px;
+  transition: background 0.2s ease;
+}
+
+.contract-text .revise-highlight-original:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+.contract-text .revise-highlight-revised {
+  background: rgba(16, 185, 129, 0.25);
+  border-radius: 3px;
+  padding: 1px 4px;
+  transition: background 0.2s ease;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4);
+}
+
+.contract-text .revise-highlight-revised:hover {
+  background: rgba(16, 185, 129, 0.4);
+}
+
+/* TipTap 编辑器下的适配 */
+.tiptap.contract-text {
+  outline: none;
+  padding: 28px 32px;
+  min-height: 300px;
+}
